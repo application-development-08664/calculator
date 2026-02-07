@@ -1,0 +1,70 @@
+using System;
+
+public class Program
+{
+    static void main(String [] args)
+    {
+        bool keepRun = true;
+
+        Console.WriteLine("-----BSCS INTERNETAN-----");
+
+        while(keepRun)
+        {
+            int num1 = GetInteger("Enter your first number: ");
+            int num2 = GetInteger("Enter your second number: ");
+
+            String operation = GetOperation();
+
+            if(operation == "=")
+            {
+                keepRun = false;
+                Console.WriteLine("Exiting calculator, like her feelings that had exited a long ago......");
+                break;
+            }
+
+            object result = Calculator.Calculate(num1, num2, operation);
+
+            if(result != null)
+            {
+                Console.WriteLine($"RESULT: {result}");
+            }
+
+            Console.WriteLine();
+        }
+    }
+    static int GetInteger(string prompt)
+    {
+        int value;
+        while(true)
+        {
+            Console.Write(prompt);
+            if(int.TryParse(Console.ReadLine(), out value))
+            {
+                return value;
+            }
+            else
+            {
+                Console.WriteLine("INVALID INPUT!!!! PLEASE DO NOT FORCE HER TO HAVE FEELINGS FOR YOU!!!!");
+            }
+        }
+    }
+    static String GetOperation()
+    {
+        String[] operators = {"+", "-", "*", "/", "%", "="};
+        String op;
+
+        while(true)
+        {
+            Console.WriteLine("Choose operation: (+, -, *, /, %, =)");
+            op = Console.ReadLine();
+            if(Arrar.Exists(operators, element => element == op)) 
+            {
+                return op;
+            }
+            else
+            {
+                Console.WriteLine("INCORRECT OPERATION USED!!!! PLEASE TRY AGAIN WHEN YOU'VE MOVED ON TO HER!!!!");
+            }
+        }
+    }
+}
