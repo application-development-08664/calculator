@@ -1,0 +1,32 @@
+using System;
+
+public class Calculator
+{
+    public static void Main(string[] args)
+    {
+        do
+        {
+            
+            Console.WriteLine("Enter the first number: ");
+            int num1 = 0;
+            while (!int.TryParse(Console.ReadLine(), out num1))
+            {
+                Console.WriteLine("Invalid input. Please enter a valid whole number.");
+            }
+
+            Console.WriteLine("Enter the second number: ");
+            int num2 = 0;
+            while (!int.TryParse(Console.ReadLine(), out num2))
+            {
+                Console.WriteLine("Invalid input. Please enter a valid whole number.");
+            }
+
+            Console.WriteLine("Choose an operation  (+, -, *, /, %, =):: ");
+            
+            string operation = Console.ReadLine();
+        
+        
+        }
+        
+    }
+}
