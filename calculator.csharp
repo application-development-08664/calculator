@@ -1,0 +1,93 @@
+using System;
+
+class LoopBasedCalculator
+{
+    static void Main()
+    {
+        Console.WriteLine("=== Loop-Based Basic Calculator ===");
+
+        bool keepRunning = true;
+
+        while (keepRunning)
+        {
+            int firstNumber = GetIntegerInput("Enter the first number: ");
+            int secondNumber = GetIntegerInput("Enter the second number: ");
+
+            string operation = GetValidOperation(); // separate method for operation
+
+            if (operation == "=")
+            {
+                Console.WriteLine("Exiting calculator. Goodbye!");
+                keepRunning = false;
+            }
+            else
+            {
+                var result = Calculator(firstNumber, secondNumber, operation);
+                DisplayResult(result);
+            }
+
+            Console.WriteLine(); // blank line for readability
+        }
+    }
+
+    // Get integer input safely
+    static int GetIntegerInput(string prompt)
+    {
+        int number;
+        while (true)
+        {
+            Console.Write(prompt);
+            string input = Console.ReadLine();
+            if (int.TryParse(input, out number))
+                return number;
+            else
+                Console.WriteLine("Invalid input. Please enter a whole number.");
+        }
+    }
+
+    // Separate method to get a valid operation
+    static string GetValidOperation()
+    {
+        while (true)
+        {
+            Console.Write("Choose an operation (+, -, *, /, %, = to exit): ");
+            string operation = Console.ReadLine();
+            if (operation == "+" || operation == "-" || operation == "*" ||
+                operation == "/" || operation == "%" || operation == "=")
+            {
+                return operation;
+            }
+            else
+            {
+                Console.WriteLine("Incorrect Operation Used, please try again");
+            }
+        }
+    }
+
+    // Calculator logic
+    static object Calculator(int num1, int num2, string operation)
+    {
+        switch (operation)
+        {
+            case "+": return num1 + num2;
+            case "-": return num1 - num2;
+            case "*": return num1 * num2;
+            case "/":
+                if (num2 == 0) return "Cannot divide by zero";
+                return (double)num1 / num2;
+            case "%":
+                if (num2 == 0) return "Cannot modulo by zero";
+                return num1 % num2;
+            default: return null;
+        }
+    }
+
+    // Display the result or error message
+    static void DisplayResult(object result)
+    {
+        if (result != null)
+        {
+            Console.WriteLine($"Result: {result}");
+        }
+    }
+}
