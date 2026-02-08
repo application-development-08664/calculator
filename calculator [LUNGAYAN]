@@ -1,0 +1,82 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        bool running = true;
+
+        while (running)
+        {
+            Console.Write("Enter first number: ");
+            int num1 = Convert.ToInt32(Console.ReadLine());
+
+            Console.Write("Enter second number: ");
+            int num2 = Convert.ToInt32(Console.ReadLine());
+
+            char operation;
+            object result;
+
+            while (true)
+            {
+                Console.Write("Choose operation (+,-,*,/,%,=): ");
+                operation = Convert.ToChar(Console.ReadLine());
+
+                result = Calculator(num1, num2, operation);
+
+                if (result != null || operation == '=')
+                    break;
+
+                Console.WriteLine("Incorrect Operation Used, please try again");
+            }
+
+            if (operation == '=')
+            {
+                Console.WriteLine("Program terminated.");
+                running = false;
+            }
+            else
+            {
+                Console.WriteLine("Result: " + result);
+                Console.WriteLine();
+            }
+        }
+    }
+
+    static object Calculator(int a, int b, char op)
+    {
+        switch (op)
+        {
+            case '+':
+                return a + b;
+
+            case '-':
+                return a - b;
+
+            case '*':
+                return a * b;
+
+            case '/':
+                if (b == 0)
+                {
+                    Console.WriteLine("Cannot divide by zero");
+                    return null;
+                }
+                return Math.Round((double)a / b, 2);
+
+            case '%':
+                if (b == 0)
+                {
+                    Console.WriteLine("Cannot modulo by zero");
+                    return null;
+                }
+                return a % b;
+
+            case '=':
+                return null;
+
+            default:
+                return null;
+        }
+    }
+}
